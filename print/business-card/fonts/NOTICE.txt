@@ -1,0 +1,8 @@
+These fonts are vendored for print generation only (SIL Open Font License 1.1).
+
+- Space Grotesk — Florian Karsten / The Space Grotesk Project Authors
+  https://github.com/floriankarsten/space-grotesk
+- Inter — The Inter Project Authors (Rasmus Andersson)
+  https://github.com/rsms/inter
+- IBM Plex Mono — IBM Corp. / The IBM Plex Project Authors
+  https://github.com/IBM/plex

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 252" fill="none" role="img" aria-labelledby="icsTitle">
+  <title id="icsTitle">ICS — IT Consulting Services</title>
+  <path d="M33.05 80.19 A 68 68 0 0 1 166.95 80.19" stroke="#0B0D0C" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M166.95 103.81 A 68 68 0 0 1 109.46 159.34" stroke="#0B0D0C" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M90.54 159.34 A 68 68 0 0 1 33.05 103.81" stroke="#0B0D0C" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="32" cy="92" r="4.2" fill="#159A4A"/>
+  <circle cx="168" cy="92" r="4.2" fill="#159A4A"/>
+  <text x="100" y="106" text-anchor="middle" fill="#0B0D0C" font-family="'Space Grotesk', ui-sans-serif, sans-serif" font-size="44" font-weight="700" letter-spacing="0.06em">ICS</text>
+  <path d="M100 118 V 204" stroke="#0B0D0C" stroke-width="2.2"/>
+  <circle cx="100" cy="218" r="12" stroke="#159A4A" stroke-width="2.2"/>
+  <circle cx="100" cy="218" r="3.4" fill="#159A4A"/>
+</svg>

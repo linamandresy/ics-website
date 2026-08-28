@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --ics-black: #0b0d0c;
+  --ics-ink: #161a18;
+  --ics-green: #159a4a;
+  --ics-green-bright: #1fb85a;
+  --ics-green-deep: #0e6e35;
+  --ics-paper: #f4f6f4;
+  --ics-mist: #e7ebe7;
+  --ics-muted: #5c635e;
+  --ics-line: #cfd6d0;
+  --ics-focus: #159a4a;
+}
+
+@theme inline {
+  --color-ics-black: var(--ics-black);
+  --color-ics-ink: var(--ics-ink);
+  --color-ics-green: var(--ics-green);
+  --color-ics-green-bright: var(--ics-green-bright);
+  --color-ics-green-deep: var(--ics-green-deep);
+  --color-ics-paper: var(--ics-paper);
+  --color-ics-mist: var(--ics-mist);
+  --color-ics-muted: var(--ics-muted);
+  --color-ics-line: var(--ics-line);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+@utility clip-cut {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+@utility clip-cut-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--ics-paper);
+  color: var(--ics-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--ics-green);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ics-focus);
+  outline-offset: 3px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.page-enter {
+  animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes pulse-node {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 6 14;
+  animation: flow 18s linear infinite;
+}
+
+.pulse-node {
+  transform-origin: center;
+  animation: pulse-node 3.6s ease-in-out infinite;
+}
+
+.travel-dot {
+  offset-rotate: 0deg;
+  animation: travel 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .page-enter,
+  .flow-line,
+  .pulse-node,
+  .travel-dot {
+    animation: none;
+  }
+
+  .travel-dot {
+    opacity: 0;
+  }
+}

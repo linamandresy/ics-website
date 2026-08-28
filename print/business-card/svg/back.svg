@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3.5in" height="2in" viewBox="0 0 252 144" role="img" aria-labelledby="backTitle">
+  <title id="backTitle">ICS business card — back</title>
+  <style><![CDATA[
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap");
+  ]]></style>
+  <rect width="252" height="144" fill="#F4F6F4"/>
+  <path d="M7 7 H 235 L 245 17 V 137 H 7 Z" fill="none" stroke="#0B0D0C" stroke-width="0.55" stroke-opacity="0.16"/>
+  <circle cx="235" cy="7" r="1.7" fill="#159A4A"/>
+  <circle cx="230" cy="22" r="6.5" fill="none" stroke="#159A4A" stroke-width="1.15"/>
+  <circle cx="230" cy="22" r="1.85" fill="#159A4A"/>
+  <text x="18" y="22" font-family="'Space Grotesk', ui-sans-serif, sans-serif" font-size="12" font-weight="500" fill="#0B0D0C">Lina Mandresy</text>
+  <text x="18" y="35" font-family="'Space Grotesk', ui-sans-serif, sans-serif" font-size="12" font-weight="500" fill="#0B0D0C">Rabenandrasana</text>
+  <text x="18" y="48" font-family="Inter, ui-sans-serif, sans-serif" font-size="6.5" fill="#161A18">Founder &amp; Technical Lead — ICS</text>
+  <text x="18" y="57" font-family="Inter, ui-sans-serif, sans-serif" font-size="6.5" font-weight="500" fill="#5C635E">IT Consulting Services</text>
+  <g transform="translate(18 65.45) scale(0.2958)"><path fill="#159A4A" d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.507 1.91l-.652.652a.375.375 0 00-.105.33 12.035 12.035 0 006.948 6.948.375.375 0 00.33-.105l.652-.652A1.875 1.875 0 0116.657 13.1l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z"/></g>
+  <g transform="translate(27.4 65.45) scale(0.2958)"><path fill="#159A4A" d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g>
+  <text x="37.4" y="71" font-family="Inter, ui-sans-serif, sans-serif" font-size="6.5" fill="#0B0D0C">+1 (416) 732 9879</text>
+  <text x="234" y="71" text-anchor="end" font-family="Inter, ui-sans-serif, sans-serif" font-size="6.5" fill="#0B0D0C">ics.ca</text>
+  <text x="18" y="81" font-family="Inter, ui-sans-serif, sans-serif" font-size="6.4" fill="#0B0D0C">mandresy.rabenandrasana@outlook.com</text>
+  <text x="18" y="91" font-family="Inter, ui-sans-serif, sans-serif" font-size="6.5" fill="#0B0D0C">linkedin.com/in/lina-mandresy</text>
+  <text x="18" y="100" font-family="Inter, ui-sans-serif, sans-serif" font-size="6.2" fill="#5C635E">Toronto, ON</text>
+  <path d="M84 110 H 120.3" stroke="#CFD6D0" stroke-width="0.6"/>
+  <path d="M131.7 110 H 168" stroke="#CFD6D0" stroke-width="0.6"/>
+  <circle cx="126" cy="110" r="2.2" fill="#F4F6F4" stroke="#159A4A" stroke-width="1.1"/>
+  <text x="18" y="122" font-family="Inter, ui-sans-serif, sans-serif" font-size="6.2" fill="#5C635E">Provide accompaniment to transform your business digitally.</text>
+  <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="4.8" font-weight="500" letter-spacing="1.06" fill="#159A4A">
+    <text text-anchor="middle" x="130" y="132">Canada</text>
+  </g>
+  <circle cx="112" cy="130.6" r="1.45" fill="#159A4A"/>
+</svg>
