@@ -55,11 +55,11 @@ Do not invent clients, testimonials, metrics, or awards. Placeholders are intent
 
 Copy `.env.example` to `.env.local`.
 
-- `NEXT_PUBLIC_CONTACT_EMAIL` — public inbox for the static mailto form (GitHub Pages)
-- `CONTACT_TO_EMAIL` / `RESEND_API_KEY` — optional Node/Resend delivery (see `lib/contact/actions.ts`)
 - `NEXT_PUBLIC_SITE_URL` — canonical URL for SEO
+- **Node hosting:** `CONTACT_TO_EMAIL` + `RESEND_API_KEY` → server action (`ActionContactForm`)
+- **GitHub Pages:** `NEXT_PUBLIC_CONTACT_EMAIL` (Actions variable) → mailto form; LinkedIn fallback if unset
 
-On GitHub Pages the form opens a prefilled `mailto:` when `NEXT_PUBLIC_CONTACT_EMAIL` is set (repo **Settings → Secrets and variables → Actions → Variables**). Otherwise it points visitors to LinkedIn.
+`npm run build:pages` swaps in the mailto form automatically so the static export has no server actions.
 
 ## GitHub Pages
 

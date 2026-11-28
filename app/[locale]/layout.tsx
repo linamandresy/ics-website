@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getFounder } from "@/content/founder";
 import { routing } from "@/i18n/routing";
 import { asLocale, htmlLang, localizedPath, ogLocale } from "@/lib/i18n";
+import { assetPath } from "@/lib/paths";
 import { absoluteUrl, site, siteKeywords } from "@/lib/site";
 import "../globals.css";
 
@@ -91,7 +92,7 @@ export async function generateMetadata({
       },
     },
     icons: {
-      icon: "/brand/favicon.svg",
+      icon: assetPath("/brand/favicon.svg"),
     },
   };
 }

@@ -9,9 +9,8 @@ export const routing = defineRouting({
     maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",
   },
-  // Middleware is unavailable with `output: 'export'` (GitHub Pages).
-  // Locale is always in the URL; the language switcher handles switching.
-  localeDetection: false,
+  // Disabled only for the Pages static export (see scripts/build-pages.mjs).
+  localeDetection: process.env.GITHUB_PAGES !== "true",
   alternateLinks: true,
 });
 

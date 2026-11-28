@@ -5,10 +5,9 @@ on:
     branches: [master]
   workflow_dispatch:
 
+# Least privilege at workflow level; deploy job elevates Pages permissions.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -19,10 +18,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Ensure this is master HEAD
+        run: |
+          git fetch origin master --depth=1
+          MASTER_SHA=$(git rev-parse origin/master)
+          echo "origin/master=$MASTER_SHA"
+          echo "github.sha=$GITHUB_SHA"
+          if [ "$GITHUB_SHA" != "$MASTER_SHA" ]; then
+            echo "Refusing to build: this run is not the current origin/master tip."
+            exit 1
+          fi
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with:
           node-version-file: ".nvmrc"
           cache: npm
@@ -31,19 +41,14 @@ jobs:
         run: npm ci
 
       - name: Build static export
-        run: npm run build
+        run: npm run build:pages
         env:
-          GITHUB_PAGES: "true"
-          NEXT_PUBLIC_STATIC_EXPORT: "true"
-          NEXT_PUBLIC_SITE_URL: https://linamandresy.github.io/ics-website
-          # Optional: set this repo variable to enable mailto contact on Pages.
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
 
       - name: Add .nojekyll
         run: touch out/.nojekyll
 
       - name: Ensure root redirect
-        # Always write a relative redirect so `/ics-website/` lands on `/en/`.
         run: |
           cat > out/index.html <<'EOF'
           <!DOCTYPE html>
@@ -61,17 +66,20 @@ jobs:
           EOF
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: out
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
