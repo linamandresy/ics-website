@@ -32,7 +32,7 @@ export async function CaseStudyCard({ study }: { study: CaseStudy }) {
           src={study.logo}
           alt={study.logoAlt ?? t("logoAlt", { name: study.project })}
           className="mt-4"
-          contained={study.logoContained !== false}
+          plate={study.logoContained === false ? "light" : "dark"}
           size="md"
         />
       ) : null}

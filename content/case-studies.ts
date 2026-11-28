@@ -60,8 +60,9 @@ const icsClientProjectsByLocale: Record<Locale, CaseStudy[]> = {
     {
       slug: "ath-madagascar",
       project: "ATH",
-      logo: "/clients/ath.png",
+      logo: "/clients/ath-logo.jpg",
       logoAlt: "ATH logo",
+      logoContained: false,
       kind: "ics-client",
       status: "in-progress",
       summary:
@@ -76,14 +77,16 @@ const icsClientProjectsByLocale: Record<Locale, CaseStudy[]> = {
       outcome:
         "In progress. ICS is actively developing ATH’s website and construction workflow system. No launch dates, user counts, or performance metrics are claimed here.",
       role: "ICS client project — ICS is designing and building ATH’s website and construction workflow management system. Ongoing engagement in Madagascar. Not founder-era work and not delivered through BICI.",
+      liveUrl: "https://linamandresy.github.io/ath-website/",
     },
   ],
   fr: [
     {
       slug: "ath-madagascar",
       project: "ATH",
-      logo: "/clients/ath.png",
+      logo: "/clients/ath-logo.jpg",
       logoAlt: "Logo ATH",
+      logoContained: false,
       kind: "ics-client",
       status: "in-progress",
       summary:
@@ -98,6 +101,7 @@ const icsClientProjectsByLocale: Record<Locale, CaseStudy[]> = {
       outcome:
         "En cours. ICS développe activement le site Web d’ATH et le système de flux de travail pour la construction. Aucune date de lancement, volume d’utilisateurs ni mesure de performance n’est allégué ici.",
       role: "Projet client ICS — ICS conçoit et développe le site Web d’ATH et le système de gestion des flux de travail pour la construction. Mandat en cours à Madagascar. Pas un travail de l’ère de la fondatrice et pas livré par l’entremise de BICI.",
+      liveUrl: "https://linamandresy.github.io/ath-website/",
     },
   ],
 };
@@ -252,44 +256,6 @@ const selectedTechnicalWorkByLocale: Record<Locale, CaseStudy[]> = {
       repoUrl: "https://github.com/linamandresy/gasypart",
     },
     {
-      slug: "mentora",
-      project: "Mentora",
-      kind: "technical-work",
-      status: "published",
-      summary:
-        "Mentorship platform connecting mentors and mentees through matching, collaboration tools, and progress tracking.",
-      challenge:
-        "Mentorship is often informal and hard to sustain. Mentors and mentees needed a structured way to match, collaborate, and track progress.",
-      solution:
-        "A mentorship platform for professional matching, collaboration tools, and progress tracking — making mentorship more accessible and structured.",
-      technology: ["Next.js", "TypeScript"],
-      architecture:
-        "Next.js / TypeScript application. Public repository: github.com/linamandresy/mentora-app.",
-      outcome:
-        "A mentorship product built and published as selected technical work. No user or engagement metrics are claimed.",
-      role: "Selected technical work by the founder. Not an ICS client engagement.",
-      repoUrl: "https://github.com/linamandresy/mentora-app",
-    },
-    {
-      slug: "ekaly",
-      project: "Ekaly",
-      kind: "technical-work",
-      status: "published",
-      summary:
-        "Restaurant and food-delivery management system with role-based dashboards and real-time order handling on the MEAN stack.",
-      challenge:
-        "A restaurant / food-delivery operation needed role-based tools for customers and admins, including order handling, not a static menu site.",
-      solution:
-        "Full-stack restaurant and food-delivery management with role-based dashboards, real-time order handling, and a responsive Angular UI.",
-      technology: ["MongoDB", "Express.js", "Angular", "Node.js"],
-      architecture:
-        "MEAN stack: MongoDB, Express.js, Angular, Node.js. Public repository: github.com/linamandresy/ekaly-lina.",
-      outcome:
-        "A complete restaurant and delivery management system as selected technical work. No order-volume or revenue figures are claimed.",
-      role: "Selected technical work by the founder. Not an ICS client engagement.",
-      repoUrl: "https://github.com/linamandresy/ekaly-lina",
-    },
-    {
       slug: "ai-recommendation-engine",
       project: "AI Recommendation Engine",
       kind: "technical-work",
@@ -306,28 +272,6 @@ const selectedTechnicalWorkByLocale: Record<Locale, CaseStudy[]> = {
       outcome:
         "Integrated into an enterprise e-commerce platform to deliver personalised product suggestions. No conversion-rate or revenue results are stated here.",
       role: "Selected technical work by the founder, integrated into enterprise e-commerce delivery. Not an ICS client engagement.",
-    },
-    {
-      slug: "power-pulse-gym",
-      project: "Power Pulse Gym",
-      logo: "/clients/power-pulse-gym.png",
-      logoAlt: "Power Pulse Gym logo",
-      logoContained: false,
-      kind: "technical-work",
-      status: "in-progress",
-      summary:
-        "Digital ecosystem for fitness businesses — desktop and tablet, memberships, attendance, coach workflows, reporting, and LAN sync.",
-      challenge:
-        "Fitness businesses often run memberships, attendance, coaching, and reporting across disconnected tools. The work in progress is a single ecosystem for those operations.",
-      solution:
-        "A synchronised desktop and tablet experience covering member management, subscriptions, attendance tracking, coach workflows, business reporting, and real-time LAN synchronisation.",
-      technology: ["Electron", "Next.js", "TypeScript", "SQLite"],
-      architecture:
-        "Electron desktop shell with a Next.js / TypeScript application and SQLite. Designed for local-network synchronisation between desktop and tablet.",
-      outcome:
-        "Currently building. This is not a finished product and is not ICS client work.",
-      role: "Selected technical work by the founder — currently building. Not an ICS client engagement.",
-      repoUrl: "https://github.com/linamandresy/power-pulse-gym-app",
     },
   ],
   fr: [
@@ -352,44 +296,6 @@ const selectedTechnicalWorkByLocale: Record<Locale, CaseStudy[]> = {
       repoUrl: "https://github.com/linamandresy/gasypart",
     },
     {
-      slug: "mentora",
-      project: "Mentora",
-      kind: "technical-work",
-      status: "published",
-      summary:
-        "Plateforme de mentorat qui relie mentors et mentorés par le jumelage, des outils de collaboration et le suivi des progrès.",
-      challenge:
-        "Le mentorat est souvent informel et difficile à soutenir. Mentors et mentorés avaient besoin d’une façon structurée de se jumeler, de collaborer et de suivre les progrès.",
-      solution:
-        "Une plateforme de mentorat pour le jumelage professionnel, des outils de collaboration et le suivi des progrès — pour rendre le mentorat plus accessible et plus structuré.",
-      technology: ["Next.js", "TypeScript"],
-      architecture:
-        "Application Next.js / TypeScript. Dépôt public : github.com/linamandresy/mentora-app.",
-      outcome:
-        "Un produit de mentorat construit et publié comme travaux techniques sélectionnés. Aucune mesure d’utilisateurs ou d’engagement n’est alléguée.",
-      role: "Travaux techniques sélectionnés de la fondatrice. Pas un mandat client d’ICS.",
-      repoUrl: "https://github.com/linamandresy/mentora-app",
-    },
-    {
-      slug: "ekaly",
-      project: "Ekaly",
-      kind: "technical-work",
-      status: "published",
-      summary:
-        "Système de gestion de restaurant et de livraison de repas, avec tableaux de bord selon les rôles et traitement des commandes en temps réel sur la pile MEAN.",
-      challenge:
-        "Une opération de restaurant / livraison de repas avait besoin d’outils selon les rôles pour les clients et les administrateurs, y compris le traitement des commandes, pas un site de menu statique.",
-      solution:
-        "Gestion complète de restaurant et de livraison de repas, avec tableaux de bord selon les rôles, traitement des commandes en temps réel et une interface Angular adaptative.",
-      technology: ["MongoDB", "Express.js", "Angular", "Node.js"],
-      architecture:
-        "Pile MEAN : MongoDB, Express.js, Angular, Node.js. Dépôt public : github.com/linamandresy/ekaly-lina.",
-      outcome:
-        "Un système complet de gestion de restaurant et de livraison, comme travaux techniques sélectionnés. Aucun volume de commandes ni chiffre d’affaires n’est allégué.",
-      role: "Travaux techniques sélectionnés de la fondatrice. Pas un mandat client d’ICS.",
-      repoUrl: "https://github.com/linamandresy/ekaly-lina",
-    },
-    {
       slug: "ai-recommendation-engine",
       project: "AI Recommendation Engine",
       kind: "technical-work",
@@ -406,28 +312,6 @@ const selectedTechnicalWorkByLocale: Record<Locale, CaseStudy[]> = {
       outcome:
         "Intégré à une plateforme de commerce électronique d’entreprise pour livrer des suggestions de produits personnalisées. Aucun taux de conversion ni résultat de chiffre d’affaires n’est énoncé ici.",
       role: "Travaux techniques sélectionnés de la fondatrice, intégrés à une livraison de commerce électronique d’entreprise. Pas un mandat client d’ICS.",
-    },
-    {
-      slug: "power-pulse-gym",
-      project: "Power Pulse Gym",
-      logo: "/clients/power-pulse-gym.png",
-      logoAlt: "Logo Power Pulse Gym",
-      logoContained: false,
-      kind: "technical-work",
-      status: "in-progress",
-      summary:
-        "Écosystème numérique pour les entreprises de conditionnement physique — bureau et tablette, adhésions, présence, flux des entraîneurs, rapports et synchronisation LAN.",
-      challenge:
-        "Les entreprises de conditionnement physique gèrent souvent les adhésions, la présence, l’entraînement et les rapports dans des outils déconnectés. Le travail en cours est un écosystème unique pour ces opérations.",
-      solution:
-        "Une expérience synchronisée sur bureau et tablette couvrant la gestion des membres, les abonnements, le suivi de la présence, les flux des entraîneurs, les rapports d’affaires et la synchronisation LAN en temps réel.",
-      technology: ["Electron", "Next.js", "TypeScript", "SQLite"],
-      architecture:
-        "Coquille de bureau Electron avec une application Next.js / TypeScript et SQLite. Conçue pour la synchronisation en réseau local entre le bureau et la tablette.",
-      outcome:
-        "En cours de développement. Ce n’est pas un produit fini et ce n’est pas un mandat client d’ICS.",
-      role: "Travaux techniques sélectionnés de la fondatrice — en cours de développement. Pas un mandat client d’ICS.",
-      repoUrl: "https://github.com/linamandresy/power-pulse-gym-app",
     },
   ],
 };
@@ -482,6 +366,6 @@ export function getFeaturedWork(locale: Locale): CaseStudy[] {
     founder[0],
     founder[1],
     technical[0],
-    technical.find((item) => item.status === "in-progress") ?? technical[1],
+    technical[1],
   ].filter((item): item is CaseStudy => Boolean(item));
 }
