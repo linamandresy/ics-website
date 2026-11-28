@@ -62,6 +62,10 @@ writeFileSync(
     .replace(/localeDetection:\s*true/, "localeDetection: false"),
 );
 
+// Do not inject NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY here. If the shell already
+// exported it, process.env carries it; otherwise Next.js loads .env.local /
+// .env. A hardcoded fallback would override a rotated key in .env.local and
+// would also send fork deployments to the upstream Web3Forms inbox.
 const env = {
   ...process.env,
   GITHUB_PAGES: "true",
@@ -69,9 +73,6 @@ const env = {
   NEXT_PUBLIC_SITE_URL:
     process.env.NEXT_PUBLIC_SITE_URL ||
     "https://linamandresy.github.io/ics-website",
-  NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY:
-    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
-    "74c7eead-d460-46eb-8049-2f1c98b6cc0e",
 };
 
 let status = 1;
