@@ -49,7 +49,7 @@ export async function PartnerSection({
             src={bici.logo}
             alt={common("logoAlt", { name: bici.name })}
             size="lg"
-            contained={!dark}
+            plate={dark ? undefined : "dark"}
             className="shrink-0"
           />
         ) : null}

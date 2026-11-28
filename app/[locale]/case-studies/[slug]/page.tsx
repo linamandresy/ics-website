@@ -69,22 +69,13 @@ export default async function CaseStudyPage({
         description={study.summary}
       >
         {study.logo ? (
-          study.logoContained === false ? (
-            <div className="mt-8 inline-flex items-center rounded-sm bg-white px-3 py-2">
-              <ClientLogo
-                src={study.logo}
-                alt={study.logoAlt ?? common("logoAlt", { name: study.project })}
-                size="lg"
-              />
-            </div>
-          ) : (
-            <ClientLogo
-              src={study.logo}
-              alt={study.logoAlt ?? common("logoAlt", { name: study.project })}
-              className="mt-8"
-              size="lg"
-            />
-          )
+          <ClientLogo
+            src={study.logo}
+            alt={study.logoAlt ?? common("logoAlt", { name: study.project })}
+            className="mt-8"
+            plate={study.logoContained === false ? "light" : "dark"}
+            size="lg"
+          />
         ) : null}
         {inProgress ? (
           <p className="mt-6 inline-block border border-ics-green/50 px-2 py-1 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ics-green-bright">
