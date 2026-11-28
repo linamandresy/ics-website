@@ -1,12 +1,13 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { getFounder } from "@/content/founder";
 import { asLocale } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { absoluteUrl, site } from "@/lib/site";
 
 export async function JsonLd() {
   const locale = asLocale(await getLocale());
   const t = await getTranslations();
   const founder = getFounder(locale);
+  const home = absoluteUrl("/");
 
   const data = {
     "@context": "https://schema.org",
@@ -14,7 +15,7 @@ export async function JsonLd() {
     name: site.name,
     alternateName: site.legalName,
     description: t("meta.description"),
-    url: site.url,
+    url: home,
     inLanguage: locale === "fr" ? "fr-CA" : "en-CA",
     areaServed: ["Canada", "Madagascar"],
     slogan: t("meta.shortDescription"),
@@ -22,7 +23,7 @@ export async function JsonLd() {
       "@type": "Person",
       name: founder.name,
       jobTitle: founder.role,
-      url: site.url,
+      url: home,
       sameAs: [founder.linkedin, founder.portfolio],
     },
     knowsAbout: [

@@ -9,7 +9,9 @@ export const routing = defineRouting({
     maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",
   },
-  localeDetection: true,
+  // Middleware is unavailable with `output: 'export'` (GitHub Pages).
+  // Locale is always in the URL; the language switcher handles switching.
+  localeDetection: false,
   alternateLinks: true,
 });
 

@@ -55,17 +55,39 @@ Do not invent clients, testimonials, metrics, or awards. Placeholders are intent
 
 Copy `.env.example` to `.env.local`.
 
-- `CONTACT_TO_EMAIL` — inbox that should receive enquiries
-- `RESEND_API_KEY` — sends mail in production when both values are set
+- `NEXT_PUBLIC_CONTACT_EMAIL` — public inbox for the static mailto form (GitHub Pages)
+- `CONTACT_TO_EMAIL` / `RESEND_API_KEY` — optional Node/Resend delivery (see `lib/contact/actions.ts`)
 - `NEXT_PUBLIC_SITE_URL` — canonical URL for SEO
 
-In development, submissions are logged if email is not configured.
+On GitHub Pages the form opens a prefilled `mailto:` when `NEXT_PUBLIC_CONTACT_EMAIL` is set (repo **Settings → Secrets and variables → Actions → Variables**). Otherwise it points visitors to LinkedIn.
+
+## GitHub Pages
+
+Project site URL: [https://linamandresy.github.io/ics-website/](https://linamandresy.github.io/ics-website/)
+
+The workflow [`.github/workflows/deploy-github-pages.yml`](.github/workflows/deploy-github-pages.yml) builds a static export (`output: 'export'`) with `basePath` `/ics-website` and deploys via GitHub Actions.
+
+**One-time repo settings (required before the first deploy goes live):**
+
+1. Open [Settings → Pages](https://github.com/linamandresy/ics-website/settings/pages)
+2. Under **Build and deployment → Source**, choose **GitHub Actions**
+3. Merge the Pages PR (or run **Actions → Deploy GitHub Pages → Run workflow** on `master`)
+4. Optional: add Actions variable `NEXT_PUBLIC_CONTACT_EMAIL` for mailto contact
+
+Local static build (writes `out/`):
+
+```bash
+npm run build:pages
+```
+
+Base-path caveat: asset and route URLs are prefixed with `/ics-website`. Local `npm run dev` has no base path.
 
 ## Scripts
 
 ```bash
-npm run dev      # local server (Turbopack)
-npm run build    # production build
-npm run start    # serve the production build
-npm run lint     # ESLint
+npm run dev          # local server (Turbopack)
+npm run build        # production build (Node server)
+npm run build:pages  # static export for GitHub Pages
+npm run start        # serve the Node production build
+npm run lint         # ESLint
 ```
