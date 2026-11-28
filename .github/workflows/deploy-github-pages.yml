@@ -43,7 +43,8 @@ jobs:
       - name: Build static export
         run: npm run build:pages
         env:
-          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
+          # Public Web3Forms key (client-side). Override via repo Actions variable if rotated.
+          NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ vars.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '74c7eead-d460-46eb-8049-2f1c98b6cc0e' }}
 
       - name: Add .nojekyll
         run: touch out/.nojekyll

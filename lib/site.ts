@@ -15,8 +15,6 @@ export const site = {
   portfolio:
     process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://linamandresy.github.io",
   github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "",
-  /** Optional public inbox for static (GitHub Pages) mailto contact. */
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
 } as const;
 
 /**
