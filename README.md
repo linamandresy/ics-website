@@ -56,7 +56,7 @@ Do not invent clients, testimonials, metrics, or awards. Placeholders are intent
 Copy `.env.example` to `.env.local`.
 
 - `NEXT_PUBLIC_SITE_URL` — canonical URL for SEO
-- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` — Web3Forms access key (client-side). Submissions go to [api.web3forms.com](https://api.web3forms.com/submit). Copy the value from `.env.example` into `.env.local` for local/dev. For GitHub Pages, set the same name as a repository Actions variable (required — there is no shared-key fallback, so forks must use their own key). Without a key the form shows a not-connected error instead of accepting submissions.
+- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` — Web3Forms access key (client-side). Submissions go to [api.web3forms.com](https://api.web3forms.com/submit). The project key from `.env.example` is the default (safe for client use). Copy it into `.env.local` for local/dev overrides, or set the same name as a repository Actions variable to rotate or use a fork-specific key. GitHub Pages builds use that Actions var when set, otherwise the project default.
 
 Works for both Node hosting and the static GitHub Pages export (no server action required).
 
@@ -71,7 +71,7 @@ The workflow [`.github/workflows/deploy-github-pages.yml`](.github/workflows/dep
 1. Open [Settings → Pages](https://github.com/linamandresy/ics-website/settings/pages)
 2. Under **Build and deployment → Source**, choose **GitHub Actions**
 3. Merge the Pages PR (or run **Actions → Deploy GitHub Pages → Run workflow** on `master`)
-4. Add Actions variable `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (use the project key from `.env.example`, or your own key if forked) so the contact form works on Pages
+4. (Optional) Add Actions variable `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to override the project default — required for forks so submissions do not go to the upstream inbox
 
 Local static build (writes `out/`):
 
