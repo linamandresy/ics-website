@@ -8,8 +8,6 @@ export type CaseStudy = {
   project: string;
   logo?: string;
   logoAlt?: string;
-  /** When false, logo has a light background and skips the dark mark container on cards. */
-  logoContained?: boolean;
   kind: CaseStudyKind;
   status: CaseStudyStatus;
   summary: string;
@@ -62,7 +60,6 @@ const icsClientProjectsByLocale: Record<Locale, CaseStudy[]> = {
       project: "ATH",
       logo: "/clients/ath-logo.jpg",
       logoAlt: "ATH logo",
-      logoContained: false,
       kind: "ics-client",
       status: "in-progress",
       summary:
@@ -86,7 +83,6 @@ const icsClientProjectsByLocale: Record<Locale, CaseStudy[]> = {
       project: "ATH",
       logo: "/clients/ath-logo.jpg",
       logoAlt: "Logo ATH",
-      logoContained: false,
       kind: "ics-client",
       status: "in-progress",
       summary:

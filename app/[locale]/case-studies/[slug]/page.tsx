@@ -73,7 +73,7 @@ export default async function CaseStudyPage({
             src={study.logo}
             alt={study.logoAlt ?? common("logoAlt", { name: study.project })}
             className="mt-8"
-            plate={study.logoContained === false ? "light" : "dark"}
+            plate="dark"
             size="lg"
           />
         ) : null}
