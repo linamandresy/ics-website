@@ -43,6 +43,20 @@ function isEmail(value: string) {
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 /**
+ * Public Web3Forms access key for this site (safe for client bundles).
+ * Override with NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY for forks or key rotation.
+ */
+const DEFAULT_WEB3FORMS_ACCESS_KEY =
+  "74c7eead-d460-46eb-8049-2f1c98b6cc0e";
+
+function resolveAccessKey() {
+  return (
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ||
+    DEFAULT_WEB3FORMS_ACCESS_KEY
+  );
+}
+
+/**
  * Client-side contact form via Web3Forms.
  * Works on Node hosting and static GitHub Pages export (no server actions).
  */
@@ -85,7 +99,7 @@ export function Web3FormsContactForm() {
       return;
     }
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+    const accessKey = resolveAccessKey();
     if (!accessKey) {
       setStatus("error");
       setMessage(t("notConnected"));
