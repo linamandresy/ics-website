@@ -10,7 +10,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getFounder } from "@/content/founder";
 import { routing } from "@/i18n/routing";
 import { asLocale, htmlLang, localizedPath, ogLocale } from "@/lib/i18n";
-import { site, siteKeywords } from "@/lib/site";
+import { assetPath } from "@/lib/paths";
+import { absoluteUrl, site, siteKeywords } from "@/lib/site";
 import "../globals.css";
 
 const inter = Inter({
@@ -53,7 +54,7 @@ export async function generateMetadata({
   const founder = getFounder(locale);
 
   return {
-    metadataBase: new URL(site.url),
+    metadataBase: new URL(`${site.url}/`),
     title: {
       default: t("titleDefault"),
       template: t("titleTemplate"),
@@ -66,7 +67,7 @@ export async function generateMetadata({
       type: "website",
       locale: ogLocale(locale),
       alternateLocale: locale === "fr" ? ["en_CA"] : ["fr_CA"],
-      url: new URL(localizedPath(locale, "/"), site.url).toString(),
+      url: absoluteUrl(localizedPath(locale, "/")),
       siteName: "ICS",
       title: t("ogTitle"),
       description: t("description"),
@@ -91,7 +92,7 @@ export async function generateMetadata({
       },
     },
     icons: {
-      icon: "/brand/favicon.svg",
+      icon: assetPath("/brand/favicon.svg"),
     },
   };
 }

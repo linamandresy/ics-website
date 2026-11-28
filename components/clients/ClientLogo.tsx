@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetPath } from "@/lib/paths";
 import { cx } from "@/lib/utils";
 
 type ClientLogoProps = {
@@ -25,7 +26,7 @@ export function ClientLogo({
 }: ClientLogoProps) {
   const image = (
     <Image
-      src={src}
+      src={assetPath(src)}
       alt={alt}
       width={107}
       height={53}

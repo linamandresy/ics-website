@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getFounder } from "@/content/founder";
 import { asLocale } from "@/lib/i18n";
+import { assetPath } from "@/lib/paths";
 import { site } from "@/lib/site";
 
 function ProfileLink({ href, label }: { href: string; label: string }) {
@@ -28,7 +29,7 @@ export async function FounderProfile() {
         {founder.portrait ? (
           <div className="clip-cut relative overflow-hidden bg-ics-mist">
             <Image
-              src={founder.portrait}
+              src={assetPath(founder.portrait)}
               alt={`${founder.name}, ${founder.role} at ${site.name}`}
               width={682}
               height={1024}

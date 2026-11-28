@@ -1,7 +1,13 @@
+function trimTrailingSlash(value: string) {
+  return value.replace(/\/+$/, "");
+}
+
 export const site = {
   name: "ICS",
   legalName: "IT Consulting Services",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: trimTrailingSlash(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  ),
   twitter: process.env.NEXT_PUBLIC_TWITTER_HANDLE ?? "",
   linkedin:
     process.env.NEXT_PUBLIC_LINKEDIN_URL ||
@@ -9,7 +15,19 @@ export const site = {
   portfolio:
     process.env.NEXT_PUBLIC_PORTFOLIO_URL || "https://linamandresy.github.io",
   github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "",
+  /** Optional public inbox for static (GitHub Pages) mailto contact. */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
 } as const;
+
+/**
+ * Join site origin + path without `new URL('/x', origin)` wiping a project
+ * Pages base path (e.g. `/ics-website`).
+ */
+export function absoluteUrl(path = "/"): string {
+  const origin = trimTrailingSlash(site.url);
+  if (!path || path === "/") return `${origin}/`;
+  return `${origin}${path.startsWith("/") ? path : `/${path}`}`;
+}
 
 export const navLinks = [
   { href: "/services", key: "services" },

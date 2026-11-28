@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n";
 import { htmlLang, localizedPath, ogLocale } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 export function pageMetadata({
   title,
@@ -15,7 +15,7 @@ export function pageMetadata({
   locale: Locale;
 }): Metadata {
   const canonical = localizedPath(locale, path);
-  const url = new URL(canonical, site.url).toString();
+  const url = absoluteUrl(canonical);
   const en = localizedPath("en", path);
   const fr = localizedPath("fr", path);
 
