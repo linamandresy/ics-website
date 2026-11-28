@@ -2,9 +2,11 @@
 /**
  * Cross-platform GitHub Pages build.
  * - Sets export env vars
- * - Swaps the contact form to the mailto implementation (no server actions)
  * - Removes middleware (unsupported with output: 'export')
+ * - Forces localeDetection off for static routing
  * - Restores those files after the build
+ *
+ * Contact form is client-side Web3Forms (no server actions), so no swap needed.
  */
 import { spawnSync } from "node:child_process";
 import {
@@ -12,7 +14,6 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
-  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -22,7 +23,6 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const stashDir = join(root, ".pages-build-stash");
 
-const contactForm = join(root, "components/contact/ContactForm.tsx");
 const middleware = join(root, "middleware.ts");
 const routing = join(root, "i18n/routing.ts");
 
@@ -44,14 +44,8 @@ function restore() {
   rmSync(stashDir, { recursive: true, force: true });
 }
 
-stash(contactForm, "ContactForm.tsx");
 stash(middleware, "middleware.ts");
 stash(routing, "routing.ts");
-
-writeFileSync(
-  contactForm,
-  `"use client";\n\nexport { MailtoContactForm as ContactForm } from "@/components/contact/MailtoContactForm";\n`,
-);
 
 if (existsSync(middleware)) {
   rmSync(middleware);
@@ -60,15 +54,18 @@ if (existsSync(middleware)) {
 const routingSource = readFileSync(routing, "utf8");
 writeFileSync(
   routing,
-  routingSource.replace(
-    /localeDetection:\s*process\.env\.GITHUB_PAGES\s*!==\s*"true"/,
-    "localeDetection: false",
-  ).replace(
-    /localeDetection:\s*true/,
-    "localeDetection: false",
-  ),
+  routingSource
+    .replace(
+      /localeDetection:\s*process\.env\.GITHUB_PAGES\s*!==\s*"true"/,
+      "localeDetection: false",
+    )
+    .replace(/localeDetection:\s*true/, "localeDetection: false"),
 );
 
+// Do not inject NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY here. If the shell already
+// exported it, process.env carries it; otherwise Next.js loads .env.local /
+// .env. A hardcoded fallback would override a rotated key in .env.local and
+// would also send fork deployments to the upstream Web3Forms inbox.
 const env = {
   ...process.env,
   GITHUB_PAGES: "true",

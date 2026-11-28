@@ -201,8 +201,7 @@
     "invalidChoice": "Please choose a valid project type and scope.",
     "sendFailed": "We couldn’t send that just now. Please try again shortly.",
     "success": "Thank you. We’ll read this and come back to you.",
-    "devSuccess": "Received in development. Connect CONTACT_TO_EMAIL and RESEND_API_KEY to deliver messages.",
-    "notConnected": "The contact form is not connected to an inbox yet. Please try again later."
+    "notConnected": "The contact form is not connected yet. Please try again later."
   },
   "notFound": {
     "code": "404",

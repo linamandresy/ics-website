@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import {
@@ -12,7 +12,6 @@ import {
   projectTypeLabel,
 } from "@/content/contact";
 import { asLocale } from "@/lib/i18n";
-import { site } from "@/lib/site";
 import { cx } from "@/lib/utils";
 
 type FormStatus = "idle" | "success" | "error";
@@ -41,19 +40,25 @@ function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-/** Static-export contact form (GitHub Pages): mailto or LinkedIn fallback. */
-export function MailtoContactForm() {
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+/**
+ * Client-side contact form via Web3Forms.
+ * Works on Node hosting and static GitHub Pages export (no server actions).
+ */
+export function Web3FormsContactForm() {
   const t = useTranslations("form");
   const locale = asLocale(useLocale());
   const [status, setStatus] = useState<FormStatus>("idle");
   const [message, setMessage] = useState("");
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
   const projectTypes = getProjectTypes(locale);
   const projectScopes = getProjectScopes(locale);
 
-  function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
 
     const name = String(data.get("name") ?? "").trim();
     const company = String(data.get("company") ?? "").trim();
@@ -62,69 +67,76 @@ export function MailtoContactForm() {
     const scope = String(data.get("scope") ?? "").trim();
     const body = String(data.get("message") ?? "").trim();
 
-    startTransition(() => {
-      if (!name || !company || !email || !projectType || !scope || !body) {
-        setStatus("error");
-        setMessage(
-          locale === "fr"
-            ? "Veuillez remplir tous les champs."
-            : "Please complete every field.",
-        );
-        return;
-      }
-
-      if (!isEmail(email)) {
-        setStatus("error");
-        setMessage(
-          locale === "fr"
-            ? "Entrez une adresse courriel professionnelle valide."
-            : "Enter a valid work email address.",
-        );
-        return;
-      }
-
-      if (!isProjectTypeId(projectType) || !isProjectScopeId(scope)) {
-        setStatus("error");
-        setMessage(
-          locale === "fr"
-            ? "Veuillez choisir un type de projet et une envergure valides."
-            : "Please choose a valid project type and scope.",
-        );
-        return;
-      }
-
-      const inbox = site.contactEmail;
-      if (inbox) {
-        const subject = encodeURIComponent(`ICS enquiry — ${company}`);
-        const mailBody = encodeURIComponent(
-          [
-            `Name: ${name}`,
-            `Company: ${company}`,
-            `Email: ${email}`,
-            `Locale: ${locale}`,
-            `Project type: ${projectTypeLabel(projectType, "en")} (${projectType})`,
-            `Estimated scope: ${projectScopeLabel(scope, "en")} (${scope})`,
-            "",
-            body,
-          ].join("\n"),
-        );
-        window.location.href = `mailto:${inbox}?subject=${subject}&body=${mailBody}`;
-        setStatus("success");
-        setMessage(
-          locale === "fr"
-            ? "Votre client de messagerie devrait s’ouvrir avec le message prérempli."
-            : "Your email client should open with a prefilled message.",
-        );
-        return;
-      }
-
+    if (!name || !company || !email || !projectType || !scope || !body) {
       setStatus("error");
-      setMessage(
-        locale === "fr"
-          ? `Le formulaire n’a pas encore de boîte de réception publique. Écrivez via LinkedIn : ${site.linkedin}`
-          : `No public inbox is configured yet. Reach out on LinkedIn: ${site.linkedin}`,
-      );
-    });
+      setMessage(t("incomplete"));
+      return;
+    }
+
+    if (!isEmail(email)) {
+      setStatus("error");
+      setMessage(t("invalidEmail"));
+      return;
+    }
+
+    if (!isProjectTypeId(projectType) || !isProjectScopeId(scope)) {
+      setStatus("error");
+      setMessage(t("invalidChoice"));
+      return;
+    }
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+    if (!accessKey) {
+      setStatus("error");
+      setMessage(t("notConnected"));
+      return;
+    }
+
+    setPending(true);
+    setStatus("idle");
+    setMessage("");
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `ICS enquiry — ${company}`,
+          from_name: "ICS Website",
+          botcheck: "",
+          name,
+          email,
+          company,
+          locale,
+          project_type: `${projectTypeLabel(projectType, "en")} (${projectType})`,
+          estimated_scope: `${projectScopeLabel(scope, "en")} (${scope})`,
+          message: body,
+        }),
+      });
+
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+      } | null;
+
+      if (!response.ok || !result?.success) {
+        setStatus("error");
+        setMessage(t("sendFailed"));
+        return;
+      }
+
+      setStatus("success");
+      setMessage(t("success"));
+      form.reset();
+    } catch {
+      setStatus("error");
+      setMessage(t("sendFailed"));
+    } finally {
+      setPending(false);
+    }
   }
 
   return (

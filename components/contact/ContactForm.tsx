@@ -1,3 +1,3 @@
 "use client";
 
-export { ActionContactForm as ContactForm } from "@/components/contact/ActionContactForm";
+export { Web3FormsContactForm as ContactForm } from "@/components/contact/Web3FormsContactForm";

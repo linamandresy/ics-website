@@ -201,8 +201,7 @@
     "invalidChoice": "Veuillez choisir un type de projet et une envergure valides.",
     "sendFailed": "Nous n’avons pas pu envoyer le message pour le moment. Veuillez réessayer sous peu.",
     "success": "Merci. Nous lirons votre message et vous reviendrons.",
-    "devSuccess": "Reçu en développement. Connectez CONTACT_TO_EMAIL et RESEND_API_KEY pour acheminer les messages.",
-    "notConnected": "Le formulaire de contact n’est pas encore branché à une boîte de réception. Veuillez réessayer plus tard."
+    "notConnected": "Le formulaire de contact n’est pas encore branché. Veuillez réessayer plus tard."
   },
   "notFound": {
     "code": "404",

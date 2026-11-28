@@ -56,10 +56,9 @@ Do not invent clients, testimonials, metrics, or awards. Placeholders are intent
 Copy `.env.example` to `.env.local`.
 
 - `NEXT_PUBLIC_SITE_URL` — canonical URL for SEO
-- **Node hosting:** `CONTACT_TO_EMAIL` + `RESEND_API_KEY` → server action (`ActionContactForm`)
-- **GitHub Pages:** `NEXT_PUBLIC_CONTACT_EMAIL` (Actions variable) → mailto form; LinkedIn fallback if unset
+- `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` — Web3Forms access key (client-side). Submissions go to [api.web3forms.com](https://api.web3forms.com/submit). Copy the value from `.env.example` into `.env.local` for local/dev. For GitHub Pages, set the same name as a repository Actions variable (required — there is no shared-key fallback, so forks must use their own key). Without a key the form shows a not-connected error instead of accepting submissions.
 
-`npm run build:pages` swaps in the mailto form automatically so the static export has no server actions.
+Works for both Node hosting and the static GitHub Pages export (no server action required).
 
 ## GitHub Pages
 
@@ -72,7 +71,7 @@ The workflow [`.github/workflows/deploy-github-pages.yml`](.github/workflows/dep
 1. Open [Settings → Pages](https://github.com/linamandresy/ics-website/settings/pages)
 2. Under **Build and deployment → Source**, choose **GitHub Actions**
 3. Merge the Pages PR (or run **Actions → Deploy GitHub Pages → Run workflow** on `master`)
-4. Optional: add Actions variable `NEXT_PUBLIC_CONTACT_EMAIL` for mailto contact
+4. Add Actions variable `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` (use the project key from `.env.example`, or your own key if forked) so the contact form works on Pages
 
 Local static build (writes `out/`):
 
